@@ -1,7 +1,7 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[margin=1in]{geometry}
 \usepackage{amssymb}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=red]{hyperref}
 \hypersetup{pdftitle={Convergence and bias of unadjusted Langevin sampling}}
 \newtheorem{prop}{Proposition}
 \newtheorem{cor}{Corollary}
@@ -58,7 +58,7 @@ Equality holds for every Gaussian target at $\nu=\pih$.
 \begin{proof}
 Consider a continuous martingale $dY_t=\sqrt{2A_t(Y_t)}\,dB_t$ going from
 $\push{\pi}$ at time $0$ to $\pi$ in time $h$. The matrix $2A_t(y)$ is its instantaneous
-covariance at position $y$. We determine $A_t$ below.
+covariance at position $y$. We determine $A_t$ below in \eqref{conditional}.
 
 Couple $Z_0\sim\push{\nu}$ optimally with $Y_0$ using independent randomness
 conditional on $Y_0$. With the same Brownian motion, $Z_t=Z_0+\sqrt2 B_t$
@@ -67,13 +67,10 @@ satisfies $Z_h\sim\nu K_h$ and
  Z_h-Y_h=Z_0-Y_0+N_h,\qquad
  N_h=\sqrt2\int_0^h\bigl(I-\sqrt{A_t(Y_t)}\bigr)\,dB_t.
 \]
-By the martingale property $\E[N_h\mid Z_0,Y_0]=0$. The tower
-property for the cross term gives
-\[
- 2\E\langle Z_0-Y_0,N_h\rangle
- =2\E\bigl\langle Z_0-Y_0,\E[N_h\mid Z_0,Y_0]\bigr\rangle=0.
-\]
-It\^o's isometry and $\E[\|Z_0-Y_0\|^2]=W_2^2(\push{\nu},\push{\pi})$ gives
+By the martingale property $\E[N_h\mid Z_0,Y_0]=0$
+so that $2\E\langle Z_0-Y_0,N_h\rangle=0$.
+Since $(Z_h,Y_h)$ is a coupling of $\nu K_h$ and $\pi$,
+It\^o's isometry and $\E[\|Z_0-Y_0\|^2]=W_2^2(\push{\nu},\push{\pi})$ give
 \begin{equation}\label{cost}
  W_2^2(\nu K_h,\pi)\le\E\norm{Z_h-Y_h}^2
  =W_2^2(\push{\nu},\push{\pi})+J,\qquad
@@ -97,7 +94,8 @@ the same one-time laws as
  \label{endpoints}
 \end{equation}
 These endpoint conditions give $U_0\sim\push{\pi}$ and $U_h\sim\pi$.
-Take $r,b$ nonnegative and absolutely continuous, with $b_t>0$ for $0<t<h$.
+Take $r,b$ nonnegative and absolutely continuous, with $b_t>0$ for $0<t<h$,
+which will be determined later in \eqref{determine_r_t_b_t}.
 For $\varphi\in C_c^\infty(\R^d)$, differentiation followed by Gaussian
 integration by parts gives, for almost every $t\in(0,h)$,
 \begin{align*}
@@ -126,7 +124,9 @@ For $Y_t$, It\^o's formula gives $\frac{d}{dt}\E\varphi(Y_t)
 the first computation is evaluated at $U_t$, conditioning and the tower property
 gives the same equation for
 \begin{equation}\label{conditional}
+    \boxed{
  A_t(y)=\E[D_t(X)\mid U_t=y].
+    }
 \end{equation}
 We restrict to bounded positive semidefinite $D_t$. The laws of $U_t$ then
 solve the driftless Fokker--Planck equation with coefficient $A_t$.
@@ -157,9 +157,12 @@ Matching the coefficients of $I$ and $H(x)$ gives
  b_t'-r_t'=1,\qquad (r_t^2)'=-h.
 \]
 Integrating from $0$ to $t$ with the endpoint conditions at 0 in \eqref{endpoints} yields
-\[
+\begin{equation}
+    \boxed{
  r_t=\sqrt{h(h-t)},\qquad b_t=r_t-(h-t)=r_t(1-r_t/h)\ge0.
-\]
+    }
+    \label{determine_r_t_b_t}
+\end{equation}
 This satisfies the endpoint conditions at $\{0,h\}$, and
 $D_t(x)\succeq(1-h\beta/2)I\succ0$. For this choice,
 $J\le\mathcal B(r,b)=2hM_h$ by \eqref{upper}, proving \eqref{step} via \eqref{cost}.
