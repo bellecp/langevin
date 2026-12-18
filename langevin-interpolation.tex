@@ -65,7 +65,7 @@ Consider a continuous martingale $dY_t=\sqrt{2A_t(Y_t)}\,dB_t$ going from
 $\push{\pi}$ at time $0$ to $\pi$ in time $h$. The matrix $2A_t(y)$ is its instantaneous
 covariance at $y$. We determine $A_t$ below in \eqref{conditional}.
 
-\underline{Step 1: Martingale coupling.}
+\subsubsection*{\underline{Step 1: Martingale coupling}}
 Couple $Z_0\sim\push{\nu}$ optimally with $Y_0$ using independent randomness
 conditional on $Y_0$. With the same Brownian motion, $Z_t=Z_0+\sqrt2 B_t$
 satisfies $Z_h\sim\nu K_h$ and
@@ -89,7 +89,7 @@ where
 \]
 Concavity of the trace square root makes $\Phi$ convex. We use this twice.
 
-\underline{Step 2: Prescribing the marginals of $Y_t$.}
+\subsubsection*{\underline{Step 2: Prescribing the marginals of $Y_t$}}
 Let $X\sim\pi$ and $G\sim\mathcal N(0,I)$ be independent. We seek $Y_t$ with
 the same one-time laws as
 \begin{equation}
@@ -125,7 +125,7 @@ Combining these identities yields
  \frac{d}{dt}\E\varphi(U_t)=\E\tr\bigl(D_t(X)\nabla^2\varphi(U_t)\bigr),
  \qquad D_t(x)=(b_t'-r_t')I+r_t r_t'H(x).
 \]
-\underline{Step 3: Determination of $A_t(y)$.}
+\subsubsection*{\underline{Step 3: Determination of $A_t(y)$}}
 For $Y_t$, It\^o's formula gives $\frac{d}{dt}\E\varphi(Y_t)
 =\E\tr(A_t(Y_t)\nabla^2\varphi(Y_t))$. Since the Hessian of $\varphi$ in
 the first computation is evaluated at $U_t$, conditioning and the tower property
@@ -140,13 +140,13 @@ solve the driftless Fokker--Planck equation with coefficient $A_t$.
 They are narrowly continuous, so the superposition principle
 \cite[Theorem~2.5]{Trevisan} realizes them by a martingale $Y_t$ as above.
 
-\underline{Step 4: Conditional Jensen bounds the cost.}
+\subsubsection*{\underline{Step 4: Conditional Jensen bounds the cost}}
 Using \eqref{conditional} and the equality in law of $Y_t$ and $U_t$ gives
 \begin{equation}\label{upper_J}
  J=2\int_0^h\E\Phi\bigl(\E[D_t(X)\mid U_t]\bigr)\,dt
  \le 2\int_0^h\E\Phi(D_t(X))\,dt=:\mathcal B(r,b).
 \end{equation}
-\underline{Step 5: Jensen in time minimizes the upper bound.}
+\subsubsection*{\underline{Step 5: Jensen in time minimizes the upper bound}}
 For each fixed $x$, the endpoint conditions determine the time average
 \[
  \overline D(x)=\frac1h\int_0^hD_t(x)\,dt
@@ -157,7 +157,7 @@ Jensen's inequality for the uniform measure $dt/h$ now gives
 \[
  \mathcal B(r,b)\ge 2h\,\E\Phi(\overline D(X))=2hM_h.
 \]
-\underline{Step 6: Determination of $r_t$ and $b_t$.}
+\subsubsection*{\underline{Step 6: Determination of $r_t$ and $b_t$}}
 To attain this minimum we make $D_t(x)=\overline D(x)$ for every $x$.
 Matching the coefficients of $I$ and $H(x)$ gives
 \[
