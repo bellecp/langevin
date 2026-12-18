@@ -11,9 +11,14 @@
 \newcommand{\pih}{\pi_\infty^h}
 \newcommand{\push}[1]{(F_h)_\# #1}
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newtheorem{theorem}{Theorem}
 \title{Convergence and bias of unadjusted Langevin sampling}
 \begin{document}
 \maketitle
+
+\tableofcontents
+
 Let $\pi(dx)=Z^{-1}e^{-V(x)}\,dx$ on $\R^d$, where $V\in C^2$ and
 $0<\alpha I\preceq H(x):=\nabla^2V(x)\preceq\beta I$. Write $g=\nabla V$ and set
 \[
@@ -24,7 +29,7 @@ and is unique in $\mathcal P_2(\R^d)$, since synchronous coupling makes $K_h$
 a strict $W_2$ contraction with factor $\max\{|1-h\alpha|,|1-h\beta|\}$.
 
 \section{The Gaussian fixed point}
-\begin{prop}\label{gauss}
+\begin{prop}\label{gauss_M_h}
 Let $\pi=\mathcal N(0,Q^{-1})$, let $\lambda_i$ be the eigenvalues of $Q$,
 and put $s_i=\sqrt{1-h\lambda_i/2}$. For $0<h<2/\beta$,
 \[
@@ -47,7 +52,7 @@ Now use $1-(1-h\lambda_i)^2=2h\lambda_i s_i^2$.
 \end{proof}
 
 \section{A one-step bound by martingale coupling}
-\begin{prop}\label{main}
+\begin{prop}\label{prop_one_step}
 For $0<h<2/\beta$ and every $\nu\in\mathcal P_2(\R^d)$,
 \begin{equation}\label{step}
  W_2^2(\nu K_h,\pi)\le W_2^2(\push{\nu},\push{\pi})+2hM_h,\qquad
@@ -58,8 +63,9 @@ Equality holds for every Gaussian target at $\nu=\pih$.
 \begin{proof}
 Consider a continuous martingale $dY_t=\sqrt{2A_t(Y_t)}\,dB_t$ going from
 $\push{\pi}$ at time $0$ to $\pi$ in time $h$. The matrix $2A_t(y)$ is its instantaneous
-covariance at position $y$. We determine $A_t$ below in \eqref{conditional}.
+covariance at $y$. We determine $A_t$ below in \eqref{conditional}.
 
+\underline{Step 1: Martingale coupling.}
 Couple $Z_0\sim\push{\nu}$ optimally with $Y_0$ using independent randomness
 conditional on $Y_0$. With the same Brownian motion, $Z_t=Z_0+\sqrt2 B_t$
 satisfies $Z_h\sim\nu K_h$ and
@@ -79,11 +85,11 @@ It\^o's isometry and $\E[\|Z_0-Y_0\|^2]=W_2^2(\push{\nu},\push{\pi})$ give
 Thus the cost of coupling the increments is $J=2\int_0^h\E\Phi(A_t(Y_t))\,dt$,
 where
 \[
- \Phi(A)=\norm{I-\sqrt A}_F^2=d+\tr A-2\tr\sqrt A.
+ \Phi(A)=\|I-\sqrt A\|_F^2=d+\tr A-2\tr\sqrt A.
 \]
 Concavity of the trace square root makes $\Phi$ convex. We use this twice.
 
-\emph{Prescribing the marginals of $Y_t$.}
+\underline{Step 2: Prescribing the marginals of $Y_t$.}
 Let $X\sim\pi$ and $G\sim\mathcal N(0,I)$ be independent. We seek $Y_t$ with
 the same one-time laws as
 \begin{equation}
@@ -119,6 +125,7 @@ Combining these identities yields
  \frac{d}{dt}\E\varphi(U_t)=\E\tr\bigl(D_t(X)\nabla^2\varphi(U_t)\bigr),
  \qquad D_t(x)=(b_t'-r_t')I+r_t r_t'H(x).
 \]
+\underline{Step 3: Determination of $A_t(y)$.}
 For $Y_t$, It\^o's formula gives $\frac{d}{dt}\E\varphi(Y_t)
 =\E\tr(A_t(Y_t)\nabla^2\varphi(Y_t))$. Since the Hessian of $\varphi$ in
 the first computation is evaluated at $U_t$, conditioning and the tower property
@@ -133,14 +140,13 @@ solve the driftless Fokker--Planck equation with coefficient $A_t$.
 They are narrowly continuous, so the superposition principle
 \cite[Theorem~2.5]{Trevisan} realizes them by a martingale $Y_t$ as above.
 
-\emph{Conditional Jensen bounds the cost.}
+\underline{Step 4: Conditional Jensen bounds the cost.}
 Using \eqref{conditional} and the equality in law of $Y_t$ and $U_t$ gives
-\begin{equation}\label{upper}
+\begin{equation}\label{upper_J}
  J=2\int_0^h\E\Phi\bigl(\E[D_t(X)\mid U_t]\bigr)\,dt
  \le 2\int_0^h\E\Phi(D_t(X))\,dt=:\mathcal B(r,b).
 \end{equation}
-
-\emph{Jensen in time minimizes the upper bound.}
+\underline{Step 5: Jensen in time minimizes the upper bound.}
 For each fixed $x$, the endpoint conditions determine the time average
 \[
  \overline D(x)=\frac1h\int_0^hD_t(x)\,dt
@@ -151,6 +157,7 @@ Jensen's inequality for the uniform measure $dt/h$ now gives
 \[
  \mathcal B(r,b)\ge 2h\,\E\Phi(\overline D(X))=2hM_h.
 \]
+\underline{Step 6: Determination of $r_t$ and $b_t$.}
 To attain this minimum we make $D_t(x)=\overline D(x)$ for every $x$.
 Matching the coefficients of $I$ and $H(x)$ gives
 \[
@@ -165,7 +172,7 @@ Integrating from $0$ to $t$ with the endpoint conditions at 0 in \eqref{endpoint
 \end{equation}
 This satisfies the endpoint conditions at $\{0,h\}$, and
 $D_t(x)\succeq(1-h\beta/2)I\succ0$. For this choice,
-$J\le\mathcal B(r,b)=2hM_h$ by \eqref{upper}, proving \eqref{step} via \eqref{cost}.
+$J\le\mathcal B(r,b)=2hM_h$ by \eqref{upper_J}, proving \eqref{step} via \eqref{cost}.
 Conditional Jensen can be strict, so minimizing $\mathcal B$ need not minimize $J$.
 For a Gaussian target, equality at stationarity follows from \eqref{exact}.
 \end{proof}
@@ -173,7 +180,7 @@ For a Gaussian target, equality at stationarity follows from \eqref{exact}.
 \section{Convergence to the target}
 For overdamped Langevin iterates $\nu_{k+1}=\nu_k K_{h_k}$ starting from
 $\nu_0\in\mathcal P_2(\R^d)$, write $e_k=W_2(\nu_k,\pi)$ and
-$K=\E_\pi\norm{H(X)}_F^2$.
+$$K=\E_\pi\norm{H(X)}_F^2.$$
 
 \begin{cor}\label{finite}
 For a fixed step $0<h<2/\beta$, let $q_h=\max\{|1-h\alpha|,|1-h\beta|\}$.
@@ -187,7 +194,7 @@ For every $n\ge1$,
 In particular, for $0<h\le1/\beta$,
 \begin{equation}\label{simple}
  e_n^2\le e^{-2\alpha nh}e_0^2+\frac{2M_h}{\alpha(2-\alpha h)}
- \le e^{-2\alpha nh}e_0^2+\frac{h^2K}{2\alpha}.
+ \le e^{-2\alpha nh}e_0^2+\frac{h^2K}{4\alpha}.
 \end{equation}
 \end{cor}
 \begin{proof}
@@ -200,10 +207,11 @@ to \eqref{iterate}. For each eigenvalue $\lambda$ of $H(X)$,
  \le\frac{h^2\lambda^2}{4(1+\sqrt{1-h\beta/2})^2}.
 \]
 Summing and averaging proves \eqref{curvature}. For $h\le1/\beta$ we have
-$q_h=1-\alpha h\le e^{-\alpha h}$ and $2hM_h\le h^3K/4$, giving \eqref{simple}.
+$q_h=1-\alpha h\le e^{-\alpha h}$, $1-q_h^2=\alpha h(2-\alpha h)\ge\alpha h$
+and $2hM_h\le h^3K/4$, giving \eqref{simple}.
 \end{proof}
 
-\subsection*{Comparison with Dalalyan's Theorem 1}
+\subsection{Comparison with Dalalyan's Theorem 1}
 Write $T=\E_\pi\tr H(X)$. In Dalalyan's notation \cite[Theorem~1, p.~2]{Dalalyan},
 $(p,m,M)=(d,\alpha,\beta)$, $M_{\rm av}=T/d$ and $\kappa_{\rm av}=T/(\alpha d)$.
 For $0<h\le1/(\alpha+\beta)$ his bound reads
@@ -256,7 +264,7 @@ The eigenvalues are $1$ with multiplicity $d-1$ and $d+1$ once. Hence
 \]
 The spectral factor tends to $1/\sqrt2$ as $d$ grows. Taking $n\to\infty$,
 both discretization bounds scale as $hd$ on the common step-size range.
-Proposition~\ref{gauss} gives an exact limiting error of order $h\sqrt d$.
+Proposition~\ref{gauss_M_h} gives an exact limiting error of order $h\sqrt d$.
 Using a single contraction factor for all directions leaves this gap even
 when $K$ is retained.
 
@@ -269,7 +277,7 @@ On the shared range of $h$, the discretization term in \eqref{dalalyan}
 scales as $hd^{3/4}$, whereas the limiting term in \eqref{compare} scales
 as $h\sqrt d$. The latter agrees in order with the exact Gaussian bias.
 
-\subsection*{Choosing a step size}
+\subsection{Choosing a step size}
 Given $\varepsilon>0$ and an upper bound $D\ge e_0$, take
 \[
  h=\min\left\{\frac1\beta,\frac{\varepsilon\sqrt\alpha}{\beta\sqrt d}\right\},
@@ -303,6 +311,276 @@ Letting $n\to\infty$ in \eqref{iterate} and expanding $M_h$ yields
  =\frac{h^2K}{16\alpha}+O(h^3)
  \qquad(h\downarrow0).
 \]
+
+
+\section{Optimality of the upper bound}
+
+Let $\pi\propto e^{-V}$ on $\R^d$, where $V\in C^2$ and
+$0<\alpha I\preceq H(x)=\nabla^2V(x)\preceq\beta I$. Put
+\[
+ T=\E_\pi\tr H,\qquad K=\E_\pi\tr(H^2),\qquad
+ F_h=I-h\nabla V,\qquad K_h(x,\cdot)=\mathcal N(F_h(x),2hI).
+\]
+For $0<h\beta\le1$ the kernel contracts $W_2$ by $q=1-\alpha h$ and
+has a unique invariant law $\pi_\infty^h$. To isolate the discretization
+error, put $B_n=W_2^2(\pi K_h^n,\pi)$ and $B_\infty=W_2^2(\pi_\infty^h,\pi)$.
+
+\subsection{The Gaussian benchmark}
+Dalalyan \cite[Proposition~1, p.~3]{Dalalyan} bounds the Gaussian error
+above and below in terms of $T$. We refine the upper bound using the
+exact stationary error from Proposition~\ref{gauss_M_h}.
+\begin{prop}[Gaussian targets]\label{gauss}
+Let $\pi=\mathcal N(0,Q^{-1})$, let $\lambda_i$ be the eigenvalues of $Q$,
+and put $s_i=\sqrt{1-h\lambda_i/2}$ and $s=\sqrt{1-h\beta/2}$. Then
+\[
+ \frac{h^2T}{16}\le B_\infty
+ =\sum_{i=1}^d\frac{(1-s_i)^2}{\lambda_i s_i^2}
+ \le\frac{h^2T}{4s^2(1+s)^2},
+ \qquad T=\tr Q .
+\]
+For every $n\ge1$, $(1-q^{2n})^2 B_\infty\le B_n\le B_\infty$.
+Thus $B_n\asymp h^2T$ whenever $n\alpha h\ge1$.
+\end{prop}
+\begin{proof}
+In an eigenbasis of $Q$ the stationary variance solves
+$v_i=(1-h\lambda_i)^2v_i+2h$, so $v_i=1/(\lambda_i s_i^2)$.
+The optimal Gaussian coupling pairs the same standard normal in each
+coordinate. Its stationary cost in coordinate $i$ is
+\[
+ (\sqrt{v_i}-1/\sqrt{\lambda_i})^2
+ =\frac{h^2\lambda_i}{4s_i^2(1+s_i)^2}.
+\]
+Use $s\le s_i\le1$ and sum. Starting at $\pi$, the variance after $n$
+steps is $(1-a_i)/\lambda_i+a_i v_i$, where
+$a_i=1-(1-h\lambda_i)^{2n}\ge1-q^{2n}$. By concavity of the square root,
+the increase in standard deviation lies between $a_i$ times its stationary
+increase and the full increase. Squaring and summing proves the claim.
+\end{proof}
+
+\subsection{The Gaussian bound cannot be achieved for general targets}
+
+Since $T\le K/\alpha\le(\beta/\alpha)T$, the Gaussian calculation suggests
+replacing $K/\alpha$ by $T$ in the general bias bound. The following
+theorem shows that this improvement fails in every dimension $d\ge2$.
+
+\begin{theorem}[Sharpness in dimension $d$]\label{theorem_example_sharpness}
+For every target as above, $0<h\beta\le1$, $n\ge1$ and
+$\nu\in\mathcal P_2(\R^d)$,
+\begin{equation}\label{upper}
+ W_2^2(\nu K_h^n,\pi)
+ \le q^{2n} W_2^2(\nu,\pi)+\frac{h^2K}{4\alpha}(1-q^{2n}).
+\end{equation}
+There are absolute constants $c,\delta>0$ such that for every $d\ge2$
+and $0<\alpha\le\beta$ there exists a smooth target satisfying the same
+Hessian bounds, with $T\asymp d\beta$ and $K\asymp d\beta^2$, for which
+\begin{equation}\label{lower}
+ B_n\ge c\,\frac{h^2K}{\alpha}(1-q^n)^2
+ \qquad (0<h\beta\le\delta,\ n\ge1).
+\end{equation}
+For this target, if $0<h\beta\le\delta$ and $n\alpha h\ge1$ (including $n=\infty$),
+\[
+ B_n\asymp h^2K/\alpha\asymp h^2d\beta^2/\alpha .
+\]
+All comparison constants are absolute.
+\end{theorem}
+Dalalyan \cite[p.~3]{Dalalyan} asks whether the condition number
+$\kappa=\beta/\alpha$ can be removed from the discretization bound
+\eqref{dalalyan}. Theorem~\ref{theorem_example_sharpness} gives a negative
+answer for fixed-step unadjusted Langevin sampling. For the targets in
+\eqref{lower}, even when the chain starts at $\pi$, we have
+\[
+ \frac{B_n}{h^2T}\asymp\frac{K}{\alpha T}\asymp\kappa
+ \qquad (0<h\beta\le\delta,\ n\alpha h\ge1).
+\]
+Thus the factor $\sqrt{\kappa}$ in the $W_2$ error is necessary in the
+worst case, and the bias term in \eqref{upper} is sharp up to absolute constants.
+
+\subsection{Proof of Theorem~\ref{theorem_example_sharpness}}
+\subsubsection*{Upper bound}
+Apply Corollary~\ref{finite}, equation~\eqref{curvature}, with $\nu_0=\nu$.
+Since $h\beta\le1$, we have $q_h=q$, $1-q^2\ge\alpha h$ and
+$2(1+\sqrt{1-h\beta/2})^2\ge4$. Substitution gives \eqref{upper}.
+
+\subsubsection*{Lower bound}
+If $\beta/\alpha<3/2$, take $Q=\beta I$ in Proposition~\ref{gauss}.
+Then $K/\alpha=(\beta/\alpha)T$ and \eqref{lower} follows directly.
+Otherwise put $b=2\beta/(3\alpha)\ge1$. With
+$\ell(s)=\log(1+e^s)$, $\sigma=\ell'$ and $w=\ell''=\sigma(1-\sigma)$,
+define the two-dimensional potential
+\[
+ V_b(x,y)=\tfrac12(x^2+by^2)+\ell(x+\sqrt b\,y),\qquad
+ \pi_b\propto e^{-V_b}.
+\]
+Writing $D=\operatorname{diag}(1,b)$ and $a=(1,\sqrt b)^\top$, we have
+$\nabla^2 V_b=D+w(x+\sqrt b\,y)aa^\top$. Since $aa^\top\preceq2D$
+and $w\le1/4$, we get $D\preceq\nabla^2 V_b\preceq3D/2$.
+For $m=\lfloor d/2\rfloor$ take
+\[
+ V(z)=\sum_{j=1}^m V_b(\sqrt\alpha\,z_{2j-1},\sqrt\alpha\,z_{2j})
+ +\tfrac\alpha2\sum_{i=2m+1}^d z_i^2 .
+\]
+Each block has Hessian between $\alpha D$ and $3\alpha D/2$, hence
+between $\alpha I$ and $\beta I$. Each contributes order $\beta$ to $T$
+and $\beta^2$ to $K$, and $m\ge d/3$.
+
+Let $K^{(b)}_t$ be the Langevin kernel for $V_b$ and $\pi_{b,t}$ its
+invariant law. We prove below that for absolute $c_0,\delta_0>0$,
+\begin{equation}\label{block}
+ W_2(\pi_{b,t},\pi_b)\ge c_0 tb\qquad (0<tb\le\delta_0).
+\end{equation}
+Multiplying each pair of coordinates by $\sqrt\alpha$ turns the update
+into $K^{(b)}_t$ with $t=\alpha h$. The invariant law is a product.
+Squared transport costs add across independent blocks, since projection
+gives the lower bound and independent optimal couplings attain it. Thus
+for $h\beta\le\delta=\min(1,3\delta_0/2)$,
+\[
+ B_\infty\ge\frac m\alpha W_2^2(\pi_{b,t},\pi_b)
+ \ge\frac{m c_0^2}{\alpha}(\alpha hb)^2
+ \gtrsim h^2 K/\alpha .
+\]
+Finally $W_2(\pi K_h^n,\pi_\infty^h)\le q^n\sqrt{B_\infty}$. The reverse
+triangle inequality gives $\sqrt{B_n}\ge(1-q^n)\sqrt{B_\infty}$,
+proving \eqref{lower} once \eqref{block} is established.
+
+\newpage
+\subsection{How curvature in one direction shifts the mean in another}
+We now work with $V_b$ alone, writing $h$ for its step size, $F=I-h\nabla V_b$
+and $H=\nabla^2V_b$. All estimates below are uniform in $b\ge1$ and
+$0<hb\le1/2$.
+Use the coordinates $z=(x,u)=(x,\sqrt b\,y)$, with target
+$\rho\propto e^{-U}$, $U(z)=|z|^2/2+\ell(x+u)$, independent of $b$.
+Denote by $\rho_h$ the image of the invariant law $\pi_{b,h}$ in these
+coordinates. The key estimate, proved below, is
+\begin{equation}\label{shift}
+ \E_{\rho_h}x-\E_\rho x
+ =-\frac{h(1+b)}4\,c_*+O((hb)^2),
+ \qquad c_*=\Cov_\rho(x,w(x+u))>0 .
+\end{equation}
+Indeed, for $S=x+u$ the density of $S$ is proportional to
+$e^{-s^2/4}/(1+e^s)$ and $\E[x\mid S]=S/2$. Consequently
+\[
+ \E[x\mid |S|=r]=-\tfrac r2\tanh(r/2).
+\]
+This and $w(r)$ are strictly decreasing in $r>0$, so their covariance
+is strictly positive. The large curvature in $y$ therefore produces
+a first-order shift in $x$.
+
+Taking $\delta_0\le1/2$ small enough makes the remainder in
+\eqref{shift} at most $c_*hb/8$. The first coordinate is unchanged by
+rescaling, so the difference of means proves \eqref{block} with $c_0=c_*/8$.
+
+\subsubsection*{Uniform control in the rescaled coordinates}
+To control the remainder in \eqref{shift} we need a bound of order $hb$
+on $W_2(\rho_h,\rho)$. Rescaling an ordinary $W_2$ estimate would lose a
+factor $\sqrt b$. We retain the stronger contraction in the second coordinate.
+Let $(X,Y)$ be optimal for $(\pi_{b,h},\pi_b)$ and let $\bar H$ average $H$
+along their segment. Since $h\bar H\preceq I$,
+\[
+ |F(X)-F(Y)|^2
+ \le |X-Y|^2-h(X-Y)^\top D(X-Y).
+\]
+Apply Proposition~\ref{prop_one_step} to $\pi_b$ with $\nu=\pi_{b,h}$.
+By stationarity the squared distance cancels, and $2hM_h\le h^3K/4\le Ch^3b^2$ gives
+\begin{equation}\label{scaled}
+ W_2^2(\rho_h,\rho)\le \E|D^{1/2}(X-Y)|^2\le C h^2 b^2 .
+\end{equation}
+Thus $\E|X_2-Y_2|^2\le Ch^2 b$, while \eqref{shift} forces
+$\E|X_1-Y_1|^2\ge c_0^2 h^2b^2$ for $hb\le\delta_0$. Most of the
+transport cost lies in the weakly contracting direction as $b$ grows.
+
+In scaled coordinates $P$ denotes the update $z'=z-hD\nabla U(z)+\sqrt{2hD}\,G$.
+Every moment of $\rho_h$ is uniformly bounded. Each coordinate
+evolves as $(1-hd_i)z_i-hd_i\sigma(x+u)+\sqrt{2hd_i}\,G_i$, where
+$(d_1,d_2)=(1,b)$. Starting at zero and unrolling the recursion, the
+bounded drift perturbations sum to at most one in absolute value. The
+Gaussian sum has variance at most $2/(2-hd_i)$. Passage to stationarity
+gives the claim.
+
+\subsubsection*{Numerical check of the coefficient}
+Quadrature with $|S|\sim |N(0,2)|$ gives $c_*/4\simeq0.00634113$.
+For $b=100$, projecting the stationary equation onto Hermite polynomials
+of total degree at most $30$ with $72$ Gauss--Hermite nodes per coordinate gives
+\[
+ \begin{array}{c|ccc}
+ hb&0.01&0.002&0.0005\\ \hline
+ (\E_\rho x-\E_{\rho_h}x)/(h(1+b))&0.0063717&0.0063473&0.0063428
+ \end{array}
+\]
+The proof uses only $c_*>0$.
+
+\subsubsection*{A Poisson equation with uniform derivative estimates}
+Write $L=\tr(D\nabla^2)-D\nabla U\cdot\nabla$. We need a solution of
+$Lf=x-\E_\rho x$ such that, for $1\le|\gamma|\le6$,
+\begin{equation}\label{der}
+ \|\partial^\gamma f\|_\infty\le C_\gamma
+ \begin{cases}1&\gamma_2=0,\\1/b&\gamma_2>0.\end{cases}
+\end{equation}
+Let $Z(t;z)$ be the diffusion with generator $L$ starting at $z$ and take
+$f(z)=-\int_0^\infty(\E Z_1(t;z)-\E_\rho x)\,dt$.
+The integral converges by synchronous contraction in the original coordinates.
+The semigroup identity gives the Poisson equation. The factor $1/b$ for
+every derivative involving $u$ is essential for uniformity of the remainder.
+
+\newpage
+\subsubsection*{Proof of the derivative estimates}
+The drift is smooth with bounded derivatives of positive order for fixed $b$.
+Differentiate the integral equation with respect to the starting point,
+keeping the Brownian path fixed. With $J_i=\partial^\gamma Z_i(t;z)$, one gets
+\[
+ J_i(t)=e^{-d_i t}J_i(0)-
+ \int_0^t d_i e^{-d_i(t-s)}
+ \left[w(Z_1+Z_2)(J_1+J_2)+R_\gamma\right](s)\,ds .
+\]
+For first derivatives $R_\gamma=0$. Otherwise it is a finite sum of
+products of lower derivatives of $Z_1+Z_2$, multiplied by bounded derivatives
+of $\sigma$. Each product distributes all differentiations in $\gamma$
+among its factors.
+
+The convolution kernels have mass one. Writing $S_\gamma=|J_1|+|J_2|$,
+for $p=1,\infty$ the time norms on any $[0,T]$ satisfy
+\[
+ \|S_\gamma\|_p\le\sum_i |J_i(0)|\,\|e^{-d_i t}\|_p
+ +\tfrac12\|S_\gamma\|_p+2\|R_\gamma\|_p .
+\]
+For a first derivative in coordinate $j$ this gives a uniform supremum
+bound and time integral at most $2/d_j$. Inductively each product in
+$R_\gamma$ is uniformly bounded. For its time integral place one factor
+in $L^1$ and the others in $L^\infty$, choosing a factor differentiated
+in $u$ whenever $\gamma_2>0$. This gives the claimed bounds for all orders.
+Passing derivatives through the infinite integral is justified by the same
+estimates with weight $e^{t/4}$, since the weighted kernels have mass at
+most $4/3$ and the coefficient $1/2$ becomes at most $2/3$.
+
+\subsection{The stationary mean shift}
+Put $G_i=\partial_i U$ in this section. Taylor expansion through degree five
+and Gaussian moments give
+\begin{align*}
+ \E_{\rho_h}(P-I)f
+ &= h\E_{\rho_h}Lf+h^2\E_{\rho_h}Af+O(h^3b^2),\\
+ Af&=\tfrac12\sum_{i,j=1}^2 d_i d_j
+ \bigl(G_iG_j f_{ij}-2G_i f_{ijj}+ f_{iijj}\bigr).
+\end{align*}
+Indeed, a Taylor term involving $u$ gains $1/b$ from \eqref{der}. The
+omitted signed moments of degrees three to five are of order $(hb)^3$
+or smaller after averaging, as is the absolute sixth moment. Pure $x$
+terms have the corresponding bound $O(h^3)$. This proves the uniform
+remainder. Also $|\nabla Af(z)|\le C b(1+|z|^2)$ by \eqref{der}.
+The uniform moment bounds and \eqref{scaled} give
+$|\E_{\rho_h}Af-\E_\rho Af|\le C h b^2$ by Cauchy--Schwarz.
+
+Let $R=\tr(D\nabla^2 U)$, $J=\nabla U^\top D\nabla U$.
+Twice integrating by parts against $\rho$ gives
+\[
+ \E_\rho Af=\tfrac12\E_\rho\sum_{i,j}d_i d_j U_{ij} f_{ij}
+ =\tfrac12\E_\rho[(R-J/2)Lf].
+\]
+Since $Lf=x-\E_\rho x$ and $J-R=-LU$, reversibility gives
+$\E_\rho[(J-R)Lf]=\E_\rho[\nabla U^\top D\nabla x]=0$.
+Hence $\E_\rho Af=\Cov_\rho(x,R)/4=(1+b)c_*/4$. The left side of the
+Taylor expansion vanishes by stationarity. Dividing by $h$ proves
+\eqref{shift}, with a remainder uniform in both parameters.
+
+
 \begin{thebibliography}{1}
 \bibitem{Dalalyan} A.~S. Dalalyan,
 \emph{A note on Wasserstein-2 error of Langevin Monte Carlo under strong log-concavity},
