@@ -1,0 +1,189 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[hmargin=0.85in,vmargin=0.77in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two step sizes for MALA by conditioning on a noisy observation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\title{Two step sizes for MALA by conditioning on a noisy observation}
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+Let $\pi\propto e^{-V}$ on $\R^d$, $V\in C^2$, $g=\nabla V$ and $H=\nabla^2V\succeq0$.
+Assume $\Var_\pi f\le C_P\E_\pi|\nabla f|^2$ and set $U=\sup_x\|H(x)\|_F<\infty$,
+$T=\sup_x\tr H(x)\le\sqrt d\,U$.
+Write $\M_r$ for MALA with proposal $q_r(x,\cdot)=\mathcal N(x-rg(x),2rI)$
+and acceptance probability $a_r(x,y)=1\wedge\frac{\pi(y)q_r(y,x)}{\pi(x)q_r(x,y)}$.
+Set $\D_r(f)=\|f\|_2^2-\|\M_r f\|_2^2$ in $L^2(\pi)$.
+
+\begin{prop}
+If $0<s\le h$, $hU\le1/4$ and $sT\le1/4$, every $f\in L^2(\pi)$ satisfies
+\begin{equation}\label{goal}
+ \boxed{\quad\Var_\pi f\le 9\left[\frac{C_P}{h}\D_h(f)+\frac hs\D_s(f)\right].\quad}
+\end{equation}
+\end{prop}
+\begin{proof}
+It suffices to take bounded $f$. Add Gaussian noise $Z=X+\sqrt h\,G$ to $X\sim\pi$,
+where $G\sim\mathcal N(0,I)$ is independent. Write $\mu_z$ for the law of $X$ given $Z=z$.
+Split the variance at the scale of the large proposal,
+\[
+ \Var_\pi f=\underbrace{\Var(F(Z))}_{\text{large step}}+
+ \underbrace{\E\Var_{\mu_Z} f}_{\text{small step}},\qquad
+ F(z)=\E_{\mu_z} f,\qquad
+ \mu_z(dx)\propto e^{-V(x)-|x-z|^2/(2h)}\,dx .
+\]
+The law of $Z$ has Poincar\'e constant at most $C_P+h$ by tensorization.
+Each $\mu_z$ has constant at most $h$ by strong convexity.
+All conditional draws below are only for the proof.
+For either step, let $w_r=\M_r f$. Reversibility gives $w_r(Y)=\E[f(X)\mid Y]$
+for a stationary MALA pair $(X,Y)$. Thus $\D_r(f)=\E[(f(X)-w_r(Y))^2]$. Keeping only accepted moves gives
+\begin{equation}\label{accepted}
+ \D_r(f)\ge\int (f(x)-w_r(y))^2\,a_r(x,y)\,\pi(dx)q_r(x,dy).
+\end{equation}
+
+\subsubsection*{\underline{Large step. Split the proposal noise in half}}
+Given $X=x$, generate $Z$ as above, then propose $Y$ from
+$Q_{z,x}=\mathcal N(z-hg(x),hI)$. The two independent noises add to give $q_h$.
+Given $Z=z$, the forward pair has law $\mu_z(dx)Q_{z,x}(dy)$ and the reverse pair has
+the swapped law. For two independent draws $x,y\sim\mu_z$, set
+\[
+ R_z(x,y)=\frac{d\mu_z}{dQ_{z,x}}(y),\qquad
+ W_z(x,y)=\frac1{\max\{R_z(x,y),R_z(y,x)\}} .
+\]
+The weighted product $W_z\,\mu_z^{\otimes2}$ lies below both conditional laws.
+Its average over $Z$ is therefore dominated by both $\pi(dx)q_h(x,dy)$ and $\pi(dy)q_h(y,dx)$,
+hence by their minimum, the accepted measure in \eqref{accepted}.
+
+Write $\E_z$ for expectation under $\mu_z^{\otimes2}$. The key estimate on page~2 is
+$\E_z W_z^{-2}\le 2\mathrm e$ uniformly in $z$. For a unit vector $e$, differentiation gives
+\[
+ h\,\partial_e F(z)=\E_z[(f(x)-w_h(y))\,L],\qquad
+ L=e\cdot(x-\E_{\mu_z}x).
+\]
+Independence permits the subtraction of $w_h(y)$. Poincar\'e for $L$ and $L^2$ gives
+$\E_z L^4\le 5h^2$. Thus $\E_z[L^2/W_z]\le\sqrt{10\mathrm e}\,h\le6h$, and Cauchy--Schwarz yields
+\[
+ h|\nabla F(z)|^2\le 6\E_z[W_z(f(x)-w_h(y))^2].
+\]
+Integrating and using \eqref{accepted} gives $\Var(F(Z))\le 6(C_P+h)\D_h(f)/h$.
+
+\subsubsection*{\underline{Small step. Smooth at scale $s$}}
+Set $u(x)=\int w_s(y)q_s(x,dy)$. Page~2 shows
+$\|f-u\|_2^2+s\E_\pi|\nabla u|^2\le\tfrac92\D_s(f)$.
+Conditional Poincar\'e then gives
+\[
+ \E\Var_{\mu_Z} f\le 2\|f-u\|_2^2+2h\E_\pi|\nabla u|^2\le 9(h/s)\D_s(f).
+\]
+Finally $C_P U\ge\sqrt d$ by $d^2=(\E_\pi[(X-\E_\pi X)\cdot g(X)])^2\le d C_P\E_\pi\tr H$,
+so $h\le C_P/4$.
+\end{proof}
+
+\begin{cor}
+Independently at each iteration choose $h=1/(4U)$ with probability $p\in(0,1)$
+and $s=1/(4U\sqrt d)$ otherwise. Use the same step in both directions of the acceptance ratio.
+For $K=p\M_h+(1-p)\M_s$,
+\[
+ \boxed{\quad\|\nu K^n-\pi\|_{\tv}\le\tfrac12\sqrt{\chi^2(\nu\|\pi)}
+ \exp\left[-\frac{n}{72}\min\left\{\frac p{C_P U},\frac{1-p}{\sqrt d}\right\}\right].\quad}
+\]
+For $p=3/4$ or $1/2$, TV error $\epsilon<1/2$ takes $O(C_P U\log(M/\epsilon))$
+iterations, $M=\max\{1,\sqrt{\chi^2(\nu\|\pi)}\}$.
+\end{cor}
+\begin{proof}
+For centered $f$, Jensen and \eqref{goal} give
+$\|f\|_2^2-\|Kf\|_2^2\ge p\D_h(f)+(1-p)\D_s(f)\ge
+\tfrac19\min\{ph/C_P,(1-p)s/h\}\|f\|_2^2$.
+By reversibility iterate on $d\nu/d\pi-1$, bound TV by half the $L^2$ norm and use $C_P U\ge\sqrt d$.
+\end{proof}
+
+\newpage
+\section*{One exponential estimate for both steps}
+For a probability density $\rho$ with $-\nabla^2\log\rho\succeq I/t$, we use
+\begin{equation}\label{transport}
+ b(v)\le c(u)+\frac{|v-u|^2}{2t}\quad\text{for all }u,v
+ \qquad\Longrightarrow\qquad \log\E_\rho e^b\le\E_\rho c .
+\end{equation}
+Indeed, for $0<\lambda<1$, strong log-concavity gives
+\[
+ \rho((1-\lambda)u+\lambda v)\ge
+ [\rho(u)e^{-\lambda c(u)}]^{1-\lambda}
+ [\rho(v)e^{(1-\lambda)b(v)}]^\lambda .
+\]
+Pr\'ekopa--Leindler and Jensen give
+$\log\E_\rho e^{(1-\lambda)b}\le -(1-\lambda)\lambda^{-1}\log\E_\rho e^{-\lambda c}
+\le (1-\lambda)\E_\rho c$. Let $\lambda\downarrow0$ and use Fatou.
+
+For $\nabla^2 b\preceq LI$ with $tL<1$, Taylor's inequality gives
+\[
+ b(v)-\frac{|v-u|^2}{2t}\le b(u)+\nabla b(u)\cdot(v-u)-\frac{1-tL}{2t}|v-u|^2
+ \le b(u)+\frac{t|\nabla b(u)|^2}{2(1-tL)} .
+\]
+Thus \eqref{transport} gives
+\begin{equation}\label{smooth}
+ \log\E_\rho e^b\le\E_\rho b+\frac{t}{2(1-tL)}\E_\rho|\nabla b|^2 .
+\end{equation}
+For $A\ge0$ with $\sqrt A$ $U$-Lipschitz, $A(v)\le2A(u)+2U^2|v-u|^2$, hence
+\begin{equation}\label{square}
+ \log\E_\rho e^{4tA}\le 8t\E_\rho A \qquad(tU\le 1/4).
+\end{equation}
+
+\subsubsection*{\underline{Large step. Why the Frobenius norm appears}}
+Fix $z$, abbreviate $\mu=\mu_z$, and hold $x$ fixed. The Gaussian quadratics cancel in
+$\ell(y)=\log R_z(x,y)$, leaving
+\[
+ \nabla\ell(y)=g(x)-g(y),\qquad \nabla^2\ell(y)=-H(y).
+\]
+Write $A(x)=\E_{y\sim\mu}|g(x)-g(y)|^2$. To control the unknown additive constant in
+$\ell$, use the normalization $\E_\mu e^{-\ell}=1$.
+Apply \eqref{smooth} under $\mu$ with $t=h$, first to $-\ell$ with $L=U$, then to $2\ell$ with $L=0$,
+\[
+ 0\le-\E_\mu\ell+hA(x),\qquad
+ \log\E_\mu e^{2\ell}\le2\E_\mu\ell+2hA(x)\le4hA(x).
+\]
+Now average over $x$. The triangle inequality in $L^2(\mu)$ makes $\sqrt A$ $U$-Lipschitz.
+Applying \eqref{square} and then Poincar\'e to each component of $g$ gives
+\[
+ \log\E_z R_z(x,y)^2\le 8h\E_\mu A
+ =16h\sum_i\Var_\mu g_i\le16h^2\E_\mu\|H\|_F^2\le1 .
+\]
+By symmetry $\E_z W_z^{-2}\le 2\E_z R_z(x,y)^2\le 2\mathrm e$.
+
+\subsubsection*{\underline{Small step. A uniform acceptance estimate}}
+Fix $x$ and draw $y=x-sg(x)+\xi$ with $\xi=\sqrt{2s}\,G$. Write
+$B(u,v)=V(u)-V(v)-g(v)\cdot(u-v)$ and $\Delta=g(y)-g(x)$.
+One gradient step of size $1/T$ in $u$ on $B(u,v)\ge0$ gives
+$|g(u)-g(v)|^2\le2T B(u,v)$. The log Metropolis ratio $b$ therefore satisfies
+\[
+ -2b=\xi\cdot\Delta-2B(x,y)+s|\Delta|^2/2
+ \le\xi\cdot\Delta-B(x,y)=B(x+\xi,x)-B(x+\xi,y).
+\]
+Thus $a_s^{-2}\le e^{D(\xi)}$ with $D(\xi)=B(x+\xi,x)$. Convexity and Gaussian integration by parts give
+$\E D\le\E[\xi\cdot\nabla D]=2s\E\tr H(x+\xi)\le2sT$.
+Since $\nabla^2 D\preceq TI$ and $|\nabla D|^2\le2TD$, \eqref{smooth} with $t=2s$ yields
+\[
+ \log\E_G a_s^{-2}\le\log\E_G e^D\le\E D+2s\E|\nabla D|^2\le2\E D\le1.
+\]
+\subsubsection*{\underline{From acceptance to smoothing}}
+For $u(x)=\E_G w_s(y)$, Gaussian differentiation gives, for any unit vector $e$,
+\[
+ u(x)-f(x)=\E_G[w_s(y)-f(x)],\qquad
+ \sqrt{2s}\,\partial_e u(x)=\E_G[(w_s(y)-f(x))\,e\cdot(I-sH(x))G].
+\]
+Since $\|I-sH(x)\|_{\rm op}\le1$, both multipliers $L=1$ and $L=e\cdot(I-sH(x))G$ satisfy $\E_G L^4\le3$, hence
+$\E_G[L^2/a_s]\le3$. Cauchy--Schwarz bounds the square of each expectation by
+$3\E_G[a_s(w_s(y)-f(x))^2]$. Maximizing over $e$, integrating and applying \eqref{accepted} gives
+\[
+ \|f-u\|_2^2+s\E_\pi|\nabla u|^2\le \tfrac92\D_s(f).
+\]
+
+\end{document}
