@@ -14,9 +14,11 @@
 \title{Bias of unadjusted Langevin sampling via the\\Hessian spectrum}
 \begin{document}
 \begin{abstract}
-Earlier bounds on the Wasserstein bias of unadjusted Langevin sampling
-focused on the dimension $d$ and the lower and upper bounds $\alpha$ and
-$\beta$ on the eigenvalues of the Hessian $H$ of the potential.
+Consider unadjusted Langevin sampling from a target density
+$\pi(x)\propto e^{-V(x)}$ on $\R^d$, where the potential $V$ has Hessian
+$H(x)=\nabla^2 V(x)$ with eigenvalues in $[\alpha,\beta]$, $\alpha>0$.
+Earlier bounds on the Wasserstein bias focused on the dependence on
+$d$, $\alpha$ and $\beta$.
 Dalalyan~\cite{Dalalyan} recently replaced $d\beta$ in the squared bias
 bound by $\E_\pi\tr H(X)$. A new one-step bound refines this
 dependence further. For step size $h$, its discretization term depends
@@ -24,7 +26,7 @@ on the eigenvalues $\lambda_i(X)$ of $H(X)$ only through
 \[
  \E_\pi\sum_{i=1}^d
  \left(1-\sqrt{1-\tfrac h2\lambda_i(X)}\right)^2
- \sim \frac{h^2}{16}\,\E_\pi\norm{H(X)}_F^2
+ \sim \frac{h^2}{16}\,\E_\pi[\norm{H(X)}_F^2]
  \qquad (h\downarrow0).
 \]
 The one-step bound holds with equality for every Gaussian target
@@ -63,17 +65,20 @@ offsets the decrease in squared distance due to the drift.
 
 \section{Convergence to the target}
 
+Dalalyan~\cite{DalalyanJRSSB} gave early nonasymptotic error bounds for
+Langevin Monte Carlo. The passage from \eqref{step} to an $n$-step bound
+uses the standard argument of iterating a contraction with an additive error
+\cite{Dalalyan17,DurmusMoulines,DurmusEtAl}.
 For a fixed step $h$, let $\nu_{k+1}=\nu_k K_h$ with
-$\nu_0\in\mathcal P_2(\R^d)$. Write $e_k=W_2(\nu_k,\pi)$ and
-$K=\E_{X\sim\pi}\norm{H(X)}_F^2$.
+$\nu_0\in\mathcal P_2(\R^d)$. Write $e_k=W_2(\nu_k,\pi)$.
 
 \begin{cor}[Convergence to the target]\label{finite}
 For a fixed step $0<h<2/\beta$, let $q_h=\max\{|1-h\alpha|,|1-h\beta|\}$.
 For every $n\ge1$,
 \begin{equation}\label{iterate}
- e_n^2 \le q_h^{2n}e_0^2+\frac{1-q_h^{2n}}{1-q_h^2}\,2hM_h
- \le q_h^{2n}e_0^2+\frac{1-q_h^{2n}}{1-q_h^2}\,
- \frac{h^3K}{2(1+\sqrt{1-h\beta/2})^2}.
+ e_n^2 \le q_h^{2n}e_0^2+\left(\frac{1-q_h^{2n}}{1-q_h^2}\right)\,2hM_h
+ \le q_h^{2n}e_0^2+\left(\frac{1-q_h^{2n}}{1-q_h^2}\right)\,
+ \frac{h^3\E_\pi[\norm{H(X)}_F^2]}{2(1+\sqrt{1-h\beta/2})^2}.
 \end{equation}
 \end{cor}
 \begin{proof}[Proof of Corollary~\ref{finite}]
@@ -235,10 +240,24 @@ both before and after applying $F_h$, so
 Since $\pih K_h=\pih$, this gives equality in \eqref{step}.\qed
 \par\endgroup
 
+\enlargethispage{2\baselineskip}
 \begin{thebibliography}{1}
+\bibitem{DalalyanJRSSB} A.~S. Dalalyan,
+\href{https://doi.org/10.1111/rssb.12183}{\emph{Theoretical guarantees for approximate sampling from smooth and log-concave densities}},
+J. R. Stat. Soc. Ser. B \textbf{79} (2017), no.~3, 651--676.
+First posted in 2014 as \href{https://arxiv.org/abs/1412.7392}{arXiv:1412.7392}.
+\bibitem{Dalalyan17} A.~Dalalyan,
+\href{https://proceedings.mlr.press/v65/dalalyan17a/dalalyan17a.pdf#page=9}{\emph{Further and stronger analogy between sampling and optimization: Langevin Monte Carlo and gradient descent}},
+Proc. Mach. Learn. Res. \textbf{65} (2017), 678--689.
 \bibitem{Dalalyan} A.~S. Dalalyan,
 \emph{A note on Wasserstein-2 error of Langevin Monte Carlo under strong log-concavity},
 preprint.
+\bibitem{DurmusMoulines} A.~Durmus and \'E.~Moulines,
+\href{https://arxiv.org/abs/1605.01559}{\emph{High-dimensional Bayesian inference via the unadjusted Langevin algorithm}},
+Bernoulli \textbf{25} (2019), 2854--2882.
+\bibitem{DurmusEtAl} A.~Durmus, S.~Majewski and B.~Miasojedow,
+\href{https://www.jmlr.org/papers/volume20/18-173/18-173.pdf#page=13}{\emph{Analysis of Langevin Monte Carlo via convex optimization}},
+J. Mach. Learn. Res. \textbf{20} (2019), no.~73, 1--46.
 \bibitem{Trevisan} D. Trevisan, \href{https://arxiv.org/pdf/1507.01357#page=7}{\emph{Well-posedness of multidimensional diffusion processes with weakly differentiable coefficients}}, Electron. J. Probab. \textbf{21} (2016), paper no.~22, 1--41.
 \end{thebibliography}
 \end{document}

@@ -1,266 +1,197 @@
-\documentclass[11pt,reqno]{amsart}
-\usepackage[margin=1in]{geometry}
+\documentclass[10pt,reqno]{amsart}
+\usepackage[hmargin=0.85in,vmargin=0.73in]{geometry}
 \usepackage{amssymb}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
 \hypersetup{pdftitle={Two step sizes suffice for MALA}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
-\newcommand{\PP}{\mathbb P}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\tv}{\mathrm{TV}}
 \newcommand{\M}{\mathcal M}
 \newcommand{\D}{\mathcal D}
-\newcommand{\Q}{\mathcal Q}
 \newcommand{\inc}{\delta_t}
-\newtheorem{thm}{Theorem}
-\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
 \title{Two step sizes suffice for MALA}
 \begin{document}
 \maketitle
-Let $\pi\propto e^{-V}$ on $\R^d$, $V\in C^2$, $g=\nabla V$,
-$H=\nabla^2V\succeq0$, $U=\sup_x\|H(x)\|_F<\infty$ and
-$\Var_\pi f\le C_P\E_\pi|\nabla f|^2$. Fix $0<p<1$ and independently draw
-at each iteration
-\[
- \tau=\begin{cases}
- h=1/(4U)&\text{with probability }p,\\
- s=1/(4U\sqrt d)&\text{with probability }1-p.
- \end{cases}
-\]
-Given $\tau$, propose $y\sim q_\tau(x,\cdot)=\mathcal N(x-\tau g(x),2\tau I)$.
-Use the same $\tau$ in both directions of the acceptance probability
-\[
- a_\tau(x,y)=\min\left\{1,\frac{\pi(y)q_\tau(y,x)}{\pi(x)q_\tau(x,y)}\right\}.
-\]
-On rejection stay at $x$. Denote this fixed-$\tau$ kernel by $\M_\tau$
-and the mixture by $P=p\M_h+(1-p)\M_s$.
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+Let $\pi\propto e^{-V}$ on $\R^d$, $V\in C^2$, $g=\nabla V$, $H=\nabla^2V\succeq0$.
+Assume $\Var_\pi f\le C_P\E_\pi|\nabla f|^2$ and set
+$U=\sup_x\|H(x)\|_F<\infty$, $T=\sup_x\tr H(x)$, so $U\le T\le\sqrt d\,U$.
+MALA with step $r$ proposes $y\sim q_r(x,\cdot)=\mathcal N(x-rg(x),2rI)$
+and accepts with probability $a_r(x,y)=1\wedge\frac{\pi(y)q_r(y,x)}{\pi(x)q_r(x,y)}$,
+otherwise staying at $x$. Write $\M_r$ for its kernel and
+$\D_r(f)=\|f\|_2^2-\|\M_r f\|_2^2$ in $L^2(\pi)$. The constants $c,C>0$ are universal.
 
-\begin{thm}
-There is a universal $c>0$ such that, for every $n\ge0$,
+\begin{prop}\label{main}
+For $0<s\le h$, $hU\le1/4$ and $sT\le1/4$, every $f\in L^2(\pi)$ satisfies
+\begin{equation}\label{goal}
+ \boxed{\quad\Var_\pi f\le C\left[\frac{C_P}{h}\D_h(f)+\frac hs\D_s(f)\right].\quad}
+\end{equation}
+\end{prop}
+\begin{proof}
+Normalize $\E_\pi f=0$, $\|f\|_2=1$. For stationary $dX_u=-g(X_u)du+\sqrt2\,dB_u$ write $\delta_u f=f(X_u)-f(X_0)$.
+
+\subsubsection*{\underline{Step 1. Recover the variance}}
+Choose $v$ so that $v(X_u)$ has drift $-f(X_u)$. This gives
+$Av=f$ with $A=-\Delta+g\cdot\nabla$. By density we may work with $v\in C_c^\infty$.\footnote{Indeed,
+$b\in L^2(\pi)$ orthogonal to $A C_c^\infty$ solves
+$\operatorname{div}(e^{-V}\nabla b)=0$ and is locally $H^1$ by elliptic regularity.
+Testing with $b\eta_R^2$ for a compact cutoff equal to one on $B_R$ with
+$|\nabla\eta_R|\le C/R$ gives $\int_{B_R}|\nabla b|^2d\pi\le C R^{-2}\|b\|_2^2$,
+so $b$ is constant.} By reversibility and It\^o's formula,
+\[
+ \tfrac12\E[(\inc f)(\inc v)]
+ =-\E[f(X_0)\inc v]=\int_0^t\E[f(X_0)f(X_u)]\,du
+ \ge t(1-\sigma),\qquad \sigma=\sup_{u\le t}\|\delta_u f\|_2 .
+\]
+Here $\E[f(X_0)f(X_u)]=1+\E[f(X_0)\delta_u f]$. Integration by parts for $Av$ and $\nabla Av$, with Poincar\'e, gives
+\[
+ \E_\pi|\nabla v|^2=\langle v-\E_\pi v,f\rangle\le C_P,\qquad
+ \E_\pi\|\nabla^2v\|_F^2=1-\E_\pi[\nabla v^\top H\nabla v]\le1.
+\]
+
+\subsubsection*{\underline{Step 2. Isolate the linear term}}
+Only the gradient costs $C_P$, so freeze it at $X_0$,
+\[
+ \inc v=\underbrace{\sqrt2\,\nabla v(X_0)\cdot B_t}_{G}
+ +\underbrace{\sqrt2\int_0^t\delta_u\nabla v\cdot dB_u-\int_0^t f(X_u)\,du}_{J}.
+\]
+Bars denote path reversal. Subtract the forward and backward It\^o formulas on $[0,u]$ to cancel the drift,
+\begin{equation}\label{rev}
+ 2\delta_u\phi=M_u^\phi-\bar M_u^\phi,\qquad
+ M_u^\phi=\sqrt2\int_0^u\nabla\phi(X_a)\,dB_a,\qquad
+ \E|\delta_u\phi|^2\le2u\,\E_\pi\|\nabla\phi\|_F^2 .
+\end{equation}
+The bound follows by isometry. Mollification extends \eqref{rev} to $C^1$ maps with bounded derivative.
+Taking $\phi=\nabla v$ gives $\E|\delta_u\nabla v|^2\le2u$, hence $\|J\|_2\le Ct$
+by isometry and stationarity.
+
+\subsubsection*{\underline{Step 3. Match each term to its step size}}
+Set $t=2h$ to compare both endpoints with the midpoint. Reversal gives $-\inc v=\bar G+\bar J$.
+Take $G_*=\min(|G|,|\bar G|)$ so $|\inc v|\le G_*+|J|+|\bar J|$.
+By Step 1 and Cauchy--Schwarz, $2t\le\E[|\inc f|G_*]+Ct\sigma$.
+Page~\pageref{comparison} proves
+\begin{equation}\label{est}
+ \E[|\inc f|G_*]\le C\sqrt{h C_P\D_h(f)},\qquad
+ \sigma^2\le C(h/s)\D_s(f).
+\end{equation}
+Substitute, divide by $t=2h$ and square to obtain \eqref{goal}.
+\end{proof}
+
+\begin{cor}
+At each iteration independently choose $h=1/(4U)$ with probability $p\in(0,1)$
+and $s=1/(4U\sqrt d)$ otherwise. Use that step in both directions of the acceptance
+ratio. For $P=p\M_h+(1-p)\M_s$ and all $n\ge0$,
 \[
  \boxed{\quad\|\nu P^n-\pi\|_{\tv}\le
  \tfrac12\sqrt{\chi^2(\nu\|\pi)}
  \exp\left[-cn\min\left\{\frac{p}{C_P U},\frac{1-p}{\sqrt d}\right\}\right].\quad}
 \]
-In particular, writing $M=\max\{1,\sqrt{\chi^2(\nu\|\pi)}\}$,
-$O(C_P U\log(M/\epsilon))$ iterations suffice for TV error $\epsilon<1/2$
-with either $p=3/4$ or $p=1/2$.
-\end{thm}
-
-\subsection*{Proof strategy}
-Each kernel is reversible. In $L^2(\pi)$ write
-\[
- \D_r(f)=\langle f,(I-\M_r^2)f\rangle
- =\int \Var_{\M_r(x,\cdot)}f\,\pi(dx).
-\]
-We will show that for every centered $f$,
-\begin{equation}\label{goal}
- \|f\|_2^2\le C [C_P U\,\D_h(f)+\sqrt d\,\D_s(f)].
-\end{equation}
-Indeed, Jensen gives $\|Pf\|_2^2\le\|f\|_2^2-p\D_h(f)-(1-p)\D_s(f)$.
-Apply this recursively to the centered density $d\nu/d\pi-1$ and bound TV
-by half its $L^2$ norm.
-
-Put $\rho=s/h=d^{-1/2}$ and $t=2h$. The large step controls increments
-along the exact diffusion with a random weight $W$. The small step
-allows us to replace $W$ by $W\vee\kappa$, where $\kappa=t/C_P$.
-We pay the reciprocal weight
-on increments of the smoother function $v$ solving $Av=f$, where
-$A=-\Delta+g\cdot\nabla$. The key dimensional inequality is
-\begin{equation}\label{dimension}
- t/\rho=\sqrt d/(2U)\le C_P/2.
-\end{equation}
-Indeed integration by parts and Cauchy--Schwarz give
-$d^2=(\E_\pi[(X-\E_\pi X)\cdot g(X)])^2\le d C_P\E_\pi\tr H\le d C_P\sqrt d\,U$.
-
-\subsection*{Choice of probability}
-Since $C_P U\ge\sqrt d$, any fixed $p\in(0,1)$ gives the same order.
-The displayed rate is maximized at $p=C_P U/(C_P U+\sqrt d)$.
-This optimizes the guarantee only. In particular, if $C_P U\gg\sqrt d$,
-the small step can be used with probability of order $\sqrt d/(C_P U)$.
-
-The large step must retain substantial probability for a uniform
-$L^2$ rate of order $1/(C_P U)$. For $\pi=\mathcal N(0,I)$, test the
-spectral gap on $f(x)=x_1$. Ignoring rejections can only increase the
-mean squared jump, so
-\[
- \operatorname{gap}(P)\le\langle f,(I-P)f\rangle
- \le p(h+h^2/2)+(1-p)(s+s^2/2)
- \le C(p/\sqrt d+1/d).
-\]
-Here $C_P U=\sqrt d$. This test does not determine the minimum necessary
-probability of the small step.
-
-\newpage
-\section{Forward and backward estimates for the large step}
-Let $X$ be stationary Langevin diffusion $dX_u=-g(X_u)du+\sqrt2\,dB_u$,
-$Q_u=e^{-uA}$ and $\inc f=f(X_t)-f(X_0)$. Write
-$\Q_t(f,v)=\langle f,(I-Q_t)v\rangle=\frac12\E[(\inc f)(\inc v)]$
-and $\Q_t(f)=\Q_t(f,f)$.
-
-\begin{lem}\label{weight}
-There are path variables $0<W\le1$ and $L_+,L_-\ge0$ such that
-\[
- \D_h(f)\ge\tfrac12\E[W(\inc f)^2],\qquad
- W^{-1}\le L_++L_-,\qquad
- \E[L_+^{10/9}\mid X_0],\ \E[L_-^{10/9}\mid X_t]\le C .
-\]
-\end{lem}
+For $p=3/4$ or $1/2$, TV error $\epsilon<1/2$ takes $O(C_P U\log(M/\epsilon))$
+iterations, $M=\max\{1,\sqrt{\chi^2(\nu\|\pi)}\}$.
+\end{cor}
 \begin{proof}
-On one interval of length $h$, resetting the clock, let
-\[
- N_u=2^{-1/2}\int_0^u(g(X_r)-g(X_0))\cdot dB_r,\qquad
- R=\exp(N_h-[N]_h/2).
-\]
-By Girsanov, $R$ changes the drift to $-g(X_0)$, giving the proposal
-at the endpoint. Localization is valid by nonexplosion for both drifts.
-Reversibility gives the reversed proposal pair from $R^\leftarrow$,
-the same density on the reversed path. The accepted pair measure is
-the common part of these two endpoint measures, so it dominates the
-projection of $\min(1,R,R^\leftarrow)$ times the stationary path law.
-Disintegrate at the starting point and compose over the two intervals.
-This proves the first inequality with $W$ the product of their two minima,
-since $\D_h$ is the Dirichlet form of $\M_h^2$.
-
-In the forward orientation set
-\[
- Z_u=\sqrt2\int_0^u H(X_r)\,dB_r,\qquad
- S=\max\left\{\int_0^h|Z_u|^2du,\ \int_0^h|Z_h-Z_u|^2du\right\}.
-\]
-Uniformly in the starting point, for $z\ge0$,
-\begin{equation}\label{tail}
- \PP\{S>(5/2)h^2U^2z\mid X_0\}\le2\sqrt5\,e^{-z}.
-\end{equation}
-Indeed, an increment $Y=Z_b-Z_a$ of length $\ell=b-a>0$ satisfies
-$\E[\exp(|Y|^2/(5\ell U^2))\mid X_a]\le\sqrt5$.
-To see this, the trace rate of its bracket is at most $2U^2$.
-It\^o's formula for $|Z_r-Z_a|^{2k}$ bounds the moment derivative by
-$2k(2k-1)U^2$ times the preceding even moment. Induction gives
-$(2k-1)!!(2\ell U^2)^k$, the scalar Gaussian moments. Sum the series.
-Jensen with probability weights $2u\,du/h^2$ for the first integral
-and $2(h-u)\,du/h^2$ for the second now gives \eqref{tail} by Markov.
-
-Let $F_+$ be the maximum, over the two forward intervals, of
-\[
- 0,\qquad \frac{2S}{5h^2U^2},\qquad -5N_h-\tfrac{25}2[N]_h .
-\]
-By \eqref{tail}, the exponential martingale inequality and the Markov
-property, $\PP(F_+>z\mid X_0)\le C e^{-z}$ with $X_0$ the original
-starting point. Define $F_-$ analogously in reverse, conditioning on $X_t$.
-
-\newpage
-Set $F=\max(F_+,F_-)$. On each interval the forward and reversed
-martingale decompositions give
-\[
- 2(g(X_u)-g(X_0))=Z_u-(\bar Z_h-\bar Z_{h-u}),
-\]
-where $\bar Z$ denotes the reversed martingale in its own clock.
-The generator integrals cancel by subtraction. For $C^2$ potentials
-apply this first to smooth mollifications of $g$ and pass to the limit
-using boundedness of $H$ and the martingale isometry. Consequently
-in either orientation, since $hU=1/4$,
-\[
- [N]_h\le\tfrac14(S+\bar S)\le\tfrac54 h^2U^2F=\tfrac5{64}F,\qquad
- -\log R\le F/5+3[N]_h\le\tfrac7{16}F .
-\]
-The two intervals give $W^{-1}\le e^{7F/8}\le L_++L_-$ with
-$L_\pm=e^{7F_\pm/8}$. The conditional moments follow since
-$(7/8)(10/9)<1$.
+For centered $f$, Jensen and \eqref{goal} give
+$\|f\|_2^2-\|Pf\|_2^2\ge p\D_h(f)+(1-p)\D_s(f)\ge
+c\min\{ph/C_P,(1-p)s/h\}\|f\|_2^2$.
+Set $h=1/(4U)$ and take $s=1/(4T)$ or use $T\le\sqrt d\,U$ for the stated choice.
+Iterate on $d\nu/d\pi-1$ by reversibility and bound TV by half the resulting $L^2$ norm.
+Finally $C_P U\ge\sqrt d$ since $d^2=(\E_\pi[(X-\E_\pi X)\cdot g(X)])^2\le d C_P\E_\pi\tr H$.
 \end{proof}
 
-\section{The reciprocal weight and the Poisson equation}
-Take $v\in C_c^\infty$ and $f=Av$. Integration by parts gives
-\begin{equation}\label{boch}
- \E_\pi|\nabla v|^2\le C_P\|f\|_2^2,\qquad
- \E_\pi\|\nabla^2v\|_F^2\le\|f\|_2^2.
-\end{equation}
-The first follows from $\langle v,f\rangle$ and Poincar\'e. For the
-second, differentiate $Av$ to obtain
-$\|Av\|_2^2=\E_\pi[\|\nabla^2v\|_F^2+\nabla v^\top H\nabla v]$.
-We claim that
-\begin{equation}\label{dual}
- \E\left[\frac{(\inc v)^2}{W\vee\kappa}\right]\le C t C_P\|f\|_2^2.
-\end{equation}
-Split the reciprocal weight using
-$(W\vee\kappa)^{-1}\le(L_+\wedge\kappa^{-1})+(L_-\wedge\kappa^{-1})$.
-For the first part write
-\[
- \inc v=\sqrt2\,\nabla v(X_0)\cdot B_t+J,\qquad
- J=\sqrt2\int_0^t(\nabla v(X_r)-\nabla v(X_0))\cdot dB_r
-       -\int_0^t f(X_r)\,dr .
-\]
-Conditional H\"older with exponents $10/9,10$ and the scalar Gaussian
-twentieth moment give
-\[
- \E[L_+|\nabla v(X_0)\cdot B_t|^2\mid X_0]\le C t|\nabla v(X_0)|^2.
-\]
-No independence between $L_+$ and $B_t$ is needed. By the spectral
-inequality $1-e^{-r\lambda}\le r\lambda$ applied to each derivative,
-$\E|\nabla v(X_r)-\nabla v(X_0)|^2\le2r\E_\pi\|\nabla^2v\|_F^2$.
-It\^o's isometry, stationarity and \eqref{boch} thus give
-$\E J^2\le6t^2\|f\|_2^2$.
-For this remainder use the cap $\kappa^{-1}$. The same calculation
-in reverse treats $L_-$, with the leading gradient evaluated at $X_t$.
-Together these estimates give
-$C(t C_P+t^2/\kappa)\|f\|_2^2$, proving \eqref{dual} since $\kappa=t/C_P$.
+The TV bound is optimized at $p=C_P U/(C_P U+\sqrt d)$. For $\pi=\mathcal N(0,I)$ the test $x_1$ gives
+$\operatorname{gap}(P)\le p(h+h^2/2)+(1-p)(s+s^2/2)\le C(p/\sqrt d+1/d)$, so a uniform $L^2$ rate of order $1/(C_P U)$ requires $p$ bounded away from zero.
 
 \newpage
-\section{The small step and completion of the proof}
-\subsection*{A comparison at the small step}
-Put $T_*=\sup_x\tr H(x)\le\sqrt d\,U$, so $sT_*\le1/4$. We show
-\begin{equation}\label{small}
- \Q_{2s}(f)\le20\D_s(f).
+\section*{One comparison for both step sizes}\label{comparison}
+Write $w_r=\M_r f$. For a stationary MALA pair $(X,Y)$, reversibility gives
+$w_r(Y)=\E[f(X)\mid Y]$, so $\D_r(f)=\E[(f(X)-w_r(Y))^2]$.
+Suppose the law of $(X,Y)$ dominates the law of another pair $(x,y)$ weighted by $W>0$.
+Then Cauchy--Schwarz gives
+\begin{equation}\label{compare}
+ \E[|f(x)-w_r(y)|\,|Z|]\le\sqrt{\D_r(f)\,\E[Z^2/W]} .
 \end{equation}
-First $\E_G[a_s(x,y)^{-2}]\le2$ uniformly in $x$, where
-$y=x-sg(x)+\sqrt{2s}\,G$. Indeed, let $z=x+\sqrt{2s}\,G$,
-$D(z,x)=V(z)-V(x)-g(x)\cdot(z-x)$ and $b=g(y)-g(x)$.
-The log Metropolis ratio before truncation is
-\[
- D(x,y)-\tfrac12(z-x)\cdot b-\tfrac s4|b|^2
- \ge\tfrac12[D(x,y)-(z-x)\cdot b]\ge-\tfrac12D(z,x).
-\]
-Here $D(x,y)\ge |b|^2/(2U)$ by one gradient step on $D(\cdot,y)$,
-and $D(z,y)\ge0$. For $Z_r=x+\sqrt2 B_r$ let
-$\lambda_r=(1-2U(s-r))^{-1}$. Since $\Delta_z D\le T_*$,
-$|\nabla_zD|^2\le2UD$ and $\lambda'_r=-2U\lambda_r^2$, It\^o's
-formula makes $\exp(\lambda_rD(Z_r,x)-T_*\int_0^r\lambda_u\,du)$
-a nonnegative supermartingale. Thus
-\[
- \E_G[a_s^{-2}]\le \E_G e^{D(z,x)}
- \le(1-2Us)^{-T_*/(2U)}\le e^{2sT_*}<2.
-\]
-For bounded $f$ put $w=\M_s f$, $m=\M_s w$, $u(x)=\E_G w(y)$
-and $\sigma^2(x)=\Var_{\M_s(x,\cdot)}w$. Since
-$\E_G[a_s(w(y)-m(x))^2]\le\sigma^2(x)$, Cauchy--Schwarz gives
-$|u-m|^2\le2\sigma^2$. For a unit vector $e$, Gaussian differentiation gives
-\[
- \partial_e u(x)=\frac{\E_G[(w(y)-m(x))G\cdot(I-sH(x))e]}{\sqrt{2s}} .
-\]
-Weighted Cauchy--Schwarz, the inverse moment and the Gaussian fourth
-moment yield $|\nabla u|^2\le 2\sigma^2/s$.
-Spectral calculus gives $\|f-m\|_2^2\le\D_s(f)$ and
-$\E_\pi\sigma^2=\D_s(w)\le\D_s(f)$. Hence
-$\Q_{2s}(f)\le2\|f-u\|_2^2+4s\E_\pi|\nabla u|^2
-\le[2(1+\sqrt2)^2+8]\D_s(f)$, proving \eqref{small} by truncation.
+Both $W$ and $Z$ may depend on the full path generating $(x,y)$.
 
-\subsection*{Combining the two steps}
-Concavity gives $\rho\Q_t(f)\le\Q_{\rho t}(f)=\Q_{2s}(f)$.
-Thus with $E=\D_h(f)+20(\kappa/\rho)\D_s(f)$, Lemma~\ref{weight} gives
+\subsubsection*{\underline{Large step. Compare both endpoints to the midpoint}}
+Subtract $w_h(X_h)$ and use symmetry of $G_*$,
 \[
- \tfrac12\E[(W\vee\kappa)(\inc f)^2]\le E,\qquad \Q_t(f)\le E/\kappa .
+ \E[|\inc f|G_*]\le2\E[|f(X_0)-w_h(X_h)|G_*].
 \]
-For $f=Av$ as above, $e^{-x}\le(1-e^{-x})/x$ for $x>0$ and the
-spectral theorem give $\langle f,Q_t f\rangle\le\Q_t(f,v)/t$.
-Weighted Cauchy--Schwarz and \eqref{dual} now yield
+On $[0,h]$ freeze the drift at $-g(X_0)$ to get the proposal.
+Its Girsanov density relative to the diffusion is
 \[
- \|f\|_2^2\le E/\kappa+C\sqrt{(C_P/t)E}\,\|f\|_2 .
+ R=e^{N_h-[N]_h/2},\qquad N_u=2^{-1/2}\int_0^u\delta_a g\cdot dB_a .
 \]
-Young's inequality gives $\|f\|_2^2\le CE/\kappa$, proving \eqref{goal}.
-Finally $A C_c^\infty$ is dense in centered $L^2(\pi)$. Indeed any
-orthogonal $b$ solves $\operatorname{div}(e^{-V}\nabla b)=0$ weakly
-by local elliptic regularity. Testing with $b\eta_R^2$ for a cutoff
-equal to one on the radius-$R$ ball with $|\nabla\eta_R|\le C/R$ gives
-$\int\eta_R^2|\nabla b|^2d\pi\le C R^{-2}\|b\|_2^2$, so $b$ is constant.
-This finishes the proof. \hfill$\square$
+Both drifts are Lipschitz, so Girsanov applies by localization. By reversibility
+$\bar R$ gives the reversed proposal pair. The common part of these endpoint measures
+is the accepted measure, so it dominates the projection of $W=\min(R,\bar R)$ times the path law.
+By \eqref{compare} with $(x,y)=(X_0,X_h)$ and $Z=G_*$ we need $\E[G_*^2/W]\le ChC_P$.
+
+\subsubsection*{\underline{One estimate for both time directions}}
+For $Z\ge0$ depending on a segment read in either direction from $X_a$,
+\begin{equation}\label{rule}
+ \E[Z^{3/2}\mid X_a]\le C\quad\Longrightarrow\quad
+ \E[G_*^2 Z]\le ChC_P .
+\end{equation}
+By symmetry read the segment forward. The Markov property gives the same moment bound given $X_0$.
+Conditionally, $G$ is Gaussian with variance $2t|\nabla v(X_0)|^2$. Thus $G_*\le|G|$ and H\"older
+with exponents $3,3/2$ bound the expectation by $Ct\E_\pi|\nabla v|^2\le Ct C_P$.
+
+Since $1/W\le1/R+1/\bar R$, treat $1/R$ in either direction. Separate the martingale
+and its bracket by
+\[
+ 2/R\le e^{-2N_h-3[N]_h}+e^{4[N]_h}.
+\]
+Raising the first term to $3/2$ gives a nonnegative exponential local martingale
+of conditional mean at most one. For the second, $[N]_h=\tfrac12\int_0^h|\delta_u g|^2du$.
+Jensen in time and then in \eqref{rev} gives
+\[
+ e^{4[N]_h}\le\frac1h\int_0^h e^{2h|\delta_u g|^2}\,du
+ \le\frac1{2h}\int_0^h
+ \left(e^{2h|M_u^g|^2}+e^{2h|\bar M_u^g|^2}\right)du .
+\]
+For either martingale the trace rate of its bracket is $2\|H\|_F^2\le2U^2$.
+It\^o's formula bounds the derivative of its conditional $2k$-th moment by
+$2k(2k-1)U^2$ times the preceding even moment. Induction bounds these moments
+at duration $u$ by those of $\mathcal N(0,2uU^2)$. Summing the exponential series gives
+\[
+ \E[e^{3h|M_u^g|^2}\mid X_0]\le(1-12huU^2)^{-1/2}\le2
+ \qquad(u\le h,\ hU\le1/4)
+\]
+and likewise in reverse. This verifies \eqref{rule} for each integrand and proves the first bound of \eqref{est}.
+
+\subsubsection*{\underline{Small step. Smooth the conditional mean}}
+For any $u\in C_b^1$, \eqref{rev} and stationarity give
+$\sigma^2\le C(\|u-f\|_2^2+h\E_\pi|\nabla u|^2)$.
+Choose $u(x)=\E_\eta w_s(y)$ under the proposal $y=x-sg(x)+\sqrt{2s}\,\eta$
+with $x\sim\pi$, $\eta\sim\mathcal N(0,I)$ independent. Gaussian differentiation gives
+\[
+ \begin{pmatrix}u(x)-f(x)\\\sqrt{2s}\,\nabla u(x)\end{pmatrix}
+ =\E_\eta\left[(w_s(y)-f(x))\begin{pmatrix}1\\(I-sH(x))\eta\end{pmatrix}\right].
+\]
+Call the left vector $b(x)$ and put $Z=b(x)\cdot(1,(I-sH(x))\eta)$. Given $x$, $Z$ is Gaussian with
+$\E_\eta Z^2\le |b(x)|^2$ since $\|I-sH(x)\|_{\rm op}\le1$. If $\E_\eta a_s^{-2}\le3$, Cauchy--Schwarz and the Gaussian fourth moment give
+$\E_\eta[Z^2/a_s]\le3|b(x)|^2$. Taking the inner product with $b$ and using \eqref{compare} with $W=a_s(x,y)$
+gives $\|b\|_2^2\le\sqrt{3\D_s(f)}\,\|b\|_2$. This proves the second bound of \eqref{est} since $h\ge s$.
+
+\subsubsection*{\underline{Inverse acceptance moment}}
+Write $\xi=\sqrt{2s}\,\eta$, $\Delta g=g(y)-g(x)$
+and $D=V(x)-V(y)-g(y)\cdot(x-y)$. The log Metropolis ratio is
+$\ell=D-\xi\cdot \Delta g/2-s|\Delta g|^2/4$. One gradient step of size $1/T$ in
+$x$ on $D\ge0$ gives $D\ge |\Delta g|^2/(2T)$. Since $sT\le1/4$,
+\[
+ -2\ell\le\xi\cdot \Delta g-s|\Delta g|^2
+ =\frac{|\xi|^2-|\xi-2s\Delta g|^2}{4s}.
+\]
+Thus $e^{-2\ell}\phi(\xi)\le\phi(\xi-2s\Delta g)$ for the density $\phi$ of $\xi$.
+The shift $2s\Delta g$ is $2sT$-Lipschitz in $\xi$, so the map is bijective with
+Jacobian determinant $\det(I-2sH(y))\ge1-2sT\ge1/2$.
+Changing variables gives $\E_\eta a_s^{-2}\le1+\E_\eta e^{-2\ell}\le3$.
 \end{document}
