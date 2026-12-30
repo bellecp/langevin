@@ -15,18 +15,18 @@
 \begin{document}
 \begin{abstract}
 Consider unadjusted Langevin sampling from a target density
-$\pi(x)\propto e^{-V(x)}$ on $\R^d$, where the potential $V$ has Hessian
+$\pi(x)\propto e^{-V(x)}$ on $\R^d$, where the $C^2$ potential $V$ has Hessian
 $H(x)=\nabla^2 V(x)$ with eigenvalues in $[\alpha,\beta]$, $\alpha>0$.
 Earlier bounds on the Wasserstein bias focused on the dependence on
 $d$, $\alpha$ and $\beta$.
-Dalalyan~\cite{Dalalyan} recently replaced $d\beta$ in the squared bias
+Recent work replaced $d\beta$ in the squared bias
 bound by $\E_\pi\tr H(X)$. A new one-step bound refines this
 dependence further. For step size $h$, its discretization term depends
 on the eigenvalues $\lambda_i(X)$ of $H(X)$ only through
 \[
  \E_\pi\sum_{i=1}^d
- \left(1-\sqrt{1-\tfrac h2\lambda_i(X)}\right)^2
- \sim \frac{h^2}{16}\,\E_\pi[\norm{H(X)}_F^2]
+ \Bigl(1-\sqrt{1-\tfrac h2\lambda_i(X)}\Bigr)^2
+ \sim \frac{h^2}{16}\,\E_\pi\Bigl[\norm{H(X)}_F^2\Bigr]
  \qquad (h\downarrow0).
 \]
 The one-step bound holds with equality for every Gaussian target
@@ -43,18 +43,21 @@ $0<\alpha I\preceq H(x):=\nabla^2V(x)\preceq\beta I$ with respect to the positiv
 \[
  F_t(x)=x-tg(x),\qquad K_h(x,\cdot)=\mathcal N(F_h(x),2hI).
 \]
-The kernel $K_h(x,\cdot)$ defines the Unadjusted Langevin Algorithm (ULA) with step size $h$: from $x_0$ sample $\xi_1,...,\xi_n\sim\mathcal N(0,I)$ independently and set $x_{k+1}=F_h(x_k)+\sqrt{2h}\,\xi_{k+1}$.
+The kernel $K_h(x,\cdot)$ defines the Unadjusted Langevin Algorithm (ULA) with step size $h$: from $x_0$ sample $\xi_1,...,\xi_n\sim\mathcal N(0,I)$ independently and set $x_{k+1}=F_h(x_k)+\sqrt{2h}\,\xi_{k+1}$, so that
+$x_{k+1}$ given $(x_0,...,x_k)$ has law $K_h(x_k,\cdot)$.
 Let $\pih$ denote the invariant law of $K_h$. For $0<h<2/\beta$ it exists
 and is unique in $\mathcal P_2(\R^d)$, since synchronous coupling makes $K_h$
 a strict $W_2$ contraction with factor $\max\{|1-h\alpha|,|1-h\beta|\}$.
-Denote by $\|\cdot\|_F$ the Frobenius norm and by $W_2$ the Wasserstein distance of order $2$.
+Denote by $\|\cdot\|_F$ the Frobenius norm and by $W_2$ the 2-Wasserstein distance.
 
 
 
 \begin{theorem}[One-step bound]\label{thm_one_step}
 For $0<h<2/\beta$ and every $\nu\in\mathcal P_2(\R^d)$,
 \begin{equation}\label{step}
- W_2^2(\nu K_h,\pi)\le W_2^2(\push{\nu},\push{\pi})+2hM_h,\qquad
+ W_2^2\bigl(\nu K_h,\pi\bigr)
+ \le
+ W_2^2\bigl(\push{\nu},\push{\pi}\bigr)+2hM_h,\qquad
  M_h=\E_{X\sim\pi}\bigl[\|I-\sqrt{I- (h/2) H(X)}\|_F^2\bigr]
 \end{equation}
 where $(F_h)_\#\nu$ is the pushforward of $\nu$ under $F_h$.
