@@ -39,29 +39,34 @@ a simple explanation of how the coupling was constructed.
 \section{New one-step bound for the Unadjusted Langevin Algorithm}
 
 Let $\pi(dx)=Z^{-1}e^{-V(x)}\,dx$ on $\R^d$, where $V\in C^2$ and
-$0<\alpha I\preceq H(x):=\nabla^2V(x)\preceq\beta I$. Write $g=\nabla V$ and set
+$0<\alpha I\preceq H(x):=\nabla^2V(x)\preceq\beta I$ with respect to the positive semi-definite order. Write $g=\nabla V$ and for all $t,h>0$ set
 \[
  F_t(x)=x-tg(x),\qquad K_h(x,\cdot)=\mathcal N(F_h(x),2hI).
 \]
+The kernel $K_h(x,\cdot)$ defines the Unadjusted Langevin Algorithm (ULA) with step size $h$: from $x_0$ sample $\xi_1,...,\xi_n\sim\mathcal N(0,I)$ independently and set $x_{k+1}=F_h(x_k)+\sqrt{2h}\,\xi_{k+1}$.
 Let $\pih$ denote the invariant law of $K_h$. For $0<h<2/\beta$ it exists
 and is unique in $\mathcal P_2(\R^d)$, since synchronous coupling makes $K_h$
 a strict $W_2$ contraction with factor $\max\{|1-h\alpha|,|1-h\beta|\}$.
+Denote by $\|\cdot\|_F$ the Frobenius norm and by $W_2$ the Wasserstein distance of order $2$.
+
+
 
 \begin{theorem}[One-step bound]\label{thm_one_step}
 For $0<h<2/\beta$ and every $\nu\in\mathcal P_2(\R^d)$,
 \begin{equation}\label{step}
  W_2^2(\nu K_h,\pi)\le W_2^2(\push{\nu},\push{\pi})+2hM_h,\qquad
- M_h=\E_{X\sim\pi}\norm{I-\sqrt{I-\tfrac h2 H(X)}}_F^2.
+ M_h=\E_{X\sim\pi}\bigl[\|I-\sqrt{I- (h/2) H(X)}\|_F^2\bigr]
 \end{equation}
+where $(F_h)_\#\nu$ is the pushforward of $\nu$ under $F_h$.
 Equality holds for every Gaussian target at $\nu=\pih$.
 \end{theorem}
 
-The first term in \eqref{step} measures the squared distance after applying
+The first term in the right-hand side of \eqref{step} measures the squared distance after applying
 the drift map $F_h$ to both laws. The second term bounds the cost of
 adding Gaussian noise to $\push{\nu}$ while transporting $\push{\pi}$
-back to $\pi$. The bound $2hM_h$ is independent of $\nu$ and is of order $h^3$
-as $h\downarrow0$. For a Gaussian target at stationarity, it exactly
-offsets the decrease in squared distance due to the drift.
+back to $\pi$. The bound $2hM_h$ is independent of $\nu$ and is of order $h^3
+\E_{X\sim\pi}[\|H(X)\|_F^2]$
+as $h\downarrow0$.
 
 \section{Convergence to the target}
 
